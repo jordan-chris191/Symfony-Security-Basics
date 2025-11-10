@@ -2,9 +2,17 @@ security:
     # https://symfony.com/doc/current/security.html#registering-the-user-hashing-passwords
     password_hashers:
         Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: 'auto'
-    # https://symfony.com/doc/current/security.html#loading-the-user-the-user-provider
+    # https://symfony.com/doc/current/security.html#lxoading-the-user-the-user-provider
     providers:
-        users_in_memory: { memory: null }
+        users_in_memory: 
+            memory:
+                users:
+                    admin:
+                        password: $2y$13$uitdfhbjX.25/4D1T2OVVOIue9GSNlPQZcjc/N0U1I.s8hWhlcT4K
+                        roles: ['ROLE_ADMIN', 'ROLE_USER']
+                    user:
+                        password: $2y$13$gJdrRsoiiZaqQiuTMLeMpecWffCnuHOOXSsxcfLZ0G3tea6c5sMvm
+                        roles: ['ROLE_USER']
     firewalls:
         dev:
             pattern: ^/(_(profiler|wdt)|css|images|js)/
@@ -13,6 +21,8 @@ security:
             lazy: true
             provider: users_in_memory
 
+            http_basic: ~
+                # realm: Secured Area
             # activate different ways to authenticate
             # https://symfony.com/doc/current/security.html#the-firewall
 
